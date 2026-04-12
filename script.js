@@ -11,11 +11,13 @@ function start() {
     window.location.href = "main.html";
 }
 
-const username = localStorage.getItem("username");
+if (window.location.pathname.includes("main.html")) {
+    const username = localStorage.getItem("username");
 
-    if (!username) {
-        window.location.href = "index.html";
-    }
+        if (!username) {
+            window.location.href = "index.html";
+        }
+}
 
 let count = 0;
 
