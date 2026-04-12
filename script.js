@@ -45,7 +45,7 @@ window.onload = async function () {
       }
 
       // Update UI after setting count
-      document.getElementById("display").textContent = count;
+      document.getElementById("display").textContent = getFizzBuzzOutput(count);
 
     } catch (error) {
       console.log("Error fetching score:", error);
@@ -57,15 +57,7 @@ window.onload = async function () {
 async function increment() {
   count++;
 
-  let output = count;
-
-  if (count % 3 === 0 && count % 5 === 0) {
-    output = "FizzBuzz";
-  } else if (count % 3 === 0) {
-    output = "Fizz";
-  } else if (count % 5 === 0) {
-    output = "Buzz";
-  }
+  let output = getFizzBuzzOutput(count);
 
   document.getElementById("display").textContent = output;
 
@@ -82,5 +74,18 @@ async function increment() {
     });
   } catch (error) {
     console.log("Error updating score:", error);
+  }
+}
+
+// Determine what displays on main page
+function getFizzBuzzOutput(num) {
+  if (num % 3 === 0 && num % 5 === 0) {
+    return "FizzBuzz";
+  } else if (num % 3 === 0) {
+    return "Fizz";
+  } else if (num % 5 === 0) {
+    return "Buzz";
+  } else {
+    return num;
   }
 }
