@@ -1,16 +1,18 @@
+// checks if user has entered a username and sends them to main
 function start() {
-    const name = document.getElementById("username").value;
+    const username = document.getElementById("username").value;
 
-    if (!name) {
+    if (!username) {
         alert("Please enter a username")
         return;
     }
 
-    localStorage.setItem("username", name);
+    localStorage.setItem("username", username);
 
     window.location.href = "main.html";
 }
 
+// Sends user back to Login page if no username is stored
 if (window.location.pathname.includes("main.html")) {
     const username = localStorage.getItem("username");
 
@@ -21,6 +23,7 @@ if (window.location.pathname.includes("main.html")) {
 
 let count = 0;
 
+// Increments FizzBuzz
 function increment() {
   count++;
 

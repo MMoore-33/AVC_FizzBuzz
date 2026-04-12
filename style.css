@@ -3,7 +3,6 @@ body{
     margin: 0;
 }
 
-/* title */
 h1 {
     text-align: center;
     font-size: 3rem;
@@ -11,7 +10,6 @@ h1 {
     cursor: default;
 }
 
-/* Container for login */
 main {
     display: flex;
     flex-direction: column;
@@ -19,13 +17,28 @@ main {
     margin-top: 80px;
 }
 
-/* Login/Sign up text */
 p {
     font-size: 1.2rem;
     cursor: default;
 }
 
-/* Input + button sizing */
+/* Styling moves seperate paragraphs into a row in main page*/
+.value-row {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    gap: 10px;
+}
+
+/* FizzBuzz counter styling */
+#display {
+    background-color: #1e1e2f;
+    color: #00e5ff;
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+/* login text box */
 input {
     padding: 10px;
     font-size: 1.2rem;
@@ -33,6 +46,7 @@ input {
     margin-top: 10px;
 }
 
+/* buttons */
 button {
     padding: 10px 20px;
     font-size: 1.2rem;
