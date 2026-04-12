@@ -2,6 +2,7 @@
 
 <html lang="en">
     <head>
+        <link rel="icon" href="assets/tab-icon.png">
         <link rel="stylesheet" href="style.css">
         <title>FizzBuzz App</title>
     </head>
@@ -10,14 +11,18 @@
             <h1>FizzBuzz</h1>
 
             <div class="value-row">
+                <p>Welcome user: </p>
+                <p id="username"></p>
+            </div>
+
+            <div class="value-row">
                 <p>Your current FizzBuzz Value:</p>
                 <p id="display">0</p> <!-- Fizz Buzz incrementer -->
             </div>
         
-            <button onclick="increment()">Click</button>
+            <button id="main"onclick="increment()">Click to increment</button>
         </main>
 
         <script src="script.js"></script>
     </body>
 </html>
-

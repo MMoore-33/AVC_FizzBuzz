@@ -1,30 +1,60 @@
 // checks if user has entered a username and sends them to main
 function start() {
-    const username = document.getElementById("username").value;
+    const usernameIndex = document.getElementById("username-l").value;
 
-    if (!username) {
+    if (!usernameIndex) {
         alert("Please enter a username")
         return;
     }
 
-    localStorage.setItem("username", username);
+    localStorage.setItem("username", usernameIndex);
 
     window.location.href = "main.html";
 }
 
-// Sends user back to Login page if no username is stored
-if (window.location.pathname.includes("main.html")) {
-    const username = localStorage.getItem("username");
+// Displays username
+let count;
 
-        if (!username) {
-            window.location.href = "index.html";
-        }
-}
+window.onload = async function () {
+  const usernameMain = localStorage.getItem("username");
 
-let count = 0;
+  // Sends user back to Login page if no username is stored
+  if (window.location.pathname.includes("main.html") && !usernameMain) {
+    window.location.href = "index.html";
+    return;
+  }
 
-// Increments FizzBuzz
-function increment() {
+  // Displays username in main
+  if (usernameMain && document.getElementById("username")) {
+    document.getElementById("username").textContent = usernameMain;
+  }
+
+  // Only run API on main page
+  if (window.location.pathname.includes("main.html")) {
+    try {
+      const response = await fetch(`https://avc-demo.web.usf.edu/apps/basic-web-api/${usernameMain}`);
+
+      // Set count
+      if (response.ok) {
+        const data = await response.json(); 
+        count = data.score;
+      }
+
+      else if (response.status === 404){
+        count = 0;
+      }
+
+      // Update UI after setting count
+      document.getElementById("display").textContent = count;
+
+    } catch (error) {
+      console.log("Error fetching score:", error);
+    }
+  }
+};
+
+// Increments Counter
+async function increment() {
   count++;
 
   let output = count;
@@ -38,4 +68,19 @@ function increment() {
   }
 
   document.getElementById("display").textContent = output;
+
+  // Send updated score to API
+  try{
+    await fetch(`https://avc-demo.web.usf.edu/apps/basic-web-api/${localStorage.getItem("username")}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        score: count
+      })
+    });
+  } catch (error) {
+    console.log("Error updating score:", error);
+  }
 }

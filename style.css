@@ -53,3 +53,17 @@ button {
     margin-top: 10px;
     cursor: pointer;
 }
+
+/* button in main */
+#main {
+    background-color: #1e1e2f;
+    color: #ffffff;
+}
+
+/* username in main */
+#username {
+    background-color: #1e1e2f;
+    color: #ffffff;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
