@@ -22,7 +22,7 @@ p {
     cursor: default;
 }
 
-/* Styling moves seperate paragraphs into a row in main page*/
+/* Styling moves seperate paragraphs into a row in main.html page*/
 .value-row {
     display: flex;
     justify-content: center; 
@@ -54,13 +54,13 @@ button {
     cursor: pointer;
 }
 
-/* button in main */
-#main {
+/* button in main.html */
+#increment-btn {
     background-color: #1e1e2f;
     color: #ffffff;
 }
 
-/* username in main */
+/* username in main.html */
 #username {
     background-color: #1e1e2f;
     color: #ffffff;

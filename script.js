@@ -1,4 +1,4 @@
-// checks if user has entered a username and sends them to main
+// checks if user has entered a username and sends them to main.html
 function start() {
     const usernameIndex = document.getElementById("username-l").value;
 
@@ -13,7 +13,7 @@ function start() {
 }
 
 // Displays username
-let count;
+let count = 0;
 
 window.onload = async function () {
   const usernameMain = localStorage.getItem("username");
@@ -24,12 +24,12 @@ window.onload = async function () {
     return;
   }
 
-  // Displays username in main
+  // Displays username in main.html
   if (usernameMain && document.getElementById("username")) {
     document.getElementById("username").textContent = usernameMain;
   }
 
-  // Only run API on main page
+  // Only run API on main.html page
   if (window.location.pathname.includes("main.html")) {
     try {
       const response = await fetch(`https://avc-demo.web.usf.edu/apps/basic-web-api/${usernameMain}`);
@@ -41,6 +41,12 @@ window.onload = async function () {
       }
 
       else if (response.status === 404){
+        count = 0;
+      }
+
+      else {
+        console.log("Unexpected error:", response.status);
+
         count = 0;
       }
 
@@ -63,21 +69,29 @@ async function increment() {
 
   // Send updated score to API
   try{
-    await fetch(`https://avc-demo.web.usf.edu/apps/basic-web-api/${localStorage.getItem("username")}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        score: count
-      })
-    });
+    const response = await fetch(
+      `https://avc-demo.web.usf.edu/apps/basic-web-api/${localStorage.getItem("username")}`, 
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          score: count
+        })
+      }
+    );
+
+    if (!response.ok) {
+      console.log("Failed to update score:", response.status);
+    }
+    
   } catch (error) {
     console.log("Error updating score:", error);
   }
 }
 
-// Determine what displays on main page
+// Determine what displays on main.html page
 function getFizzBuzzOutput(num) {
   if (num === 0) {
     return 0;
