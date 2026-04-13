@@ -1,4 +1,4 @@
-// checks if user has entered a username and sends them to main.html
+// Checks if user has entered a username and sends them to main.html
 function start() {
     const usernameIndex = document.getElementById("username-l").value.trim();
 
