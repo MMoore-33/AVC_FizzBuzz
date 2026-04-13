@@ -4,5 +4,5 @@
 * Based on the current value, the app displays:
 	* "Fizz" (divisible by 3)
 	* "Buzz" (divisible by 5)
-	* "FizzBuzz" (divisible by both)
+	* "FizzBuzz" (divisible by both 3 and 5)
 * User progress is saved and restored on return
