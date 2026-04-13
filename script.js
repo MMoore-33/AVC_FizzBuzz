@@ -1,6 +1,6 @@
 // checks if user has entered a username and sends them to main.html
 function start() {
-    const usernameIndex = document.getElementById("username-l").value;
+    const usernameIndex = document.getElementById("username-l").value.trim();
 
     if (!usernameIndex) {
         alert("Please enter a username")
@@ -85,7 +85,7 @@ async function increment() {
     if (!response.ok) {
       console.log("Failed to update score:", response.status);
     }
-    
+
   } catch (error) {
     console.log("Error updating score:", error);
   }
